@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -16,4 +17,9 @@ class Config:
 
     DEBUG = os.getenv("APP_ENV") == "development"
 
-    
+    # Session configuration
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+    SESSION_COOKIE_SAMESITE = "Lax"
+
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
